@@ -1,5 +1,5 @@
+msfadmin
 123456
 password
-msfadmin
-admin123
 toor
+admin123

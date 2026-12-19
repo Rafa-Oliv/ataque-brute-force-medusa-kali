@@ -1,5 +1,4 @@
-admin
 msfadmin
+admin
 user
 root
-test
