@@ -403,39 +403,13 @@ senhas prováveis (wordlist), em vez de combinações puramente aleatórias.
 
 ## 11. Conclusão
 
-> **Rascunho — revise e personalize com suas próprias palavras antes de entregar.**
+<p>&emsp;Antes deste projeto e das aulas de cibersegurança, eu já tinha uma noção superficial de ataque de força bruta, pois havia lido sobre o assunto e cursei Análise e Desenvolvimento de Sistemas, mas nunca tinha implementado nada na prática. Já conhecia a ideia central de testar combinações até encontrar a correta, porém os conceitos de ataque de dicionário e password spraying eu nunca tinha ouvido falar; entendi a diferença entre eles só agora, durante as aulas e a execução deste laboratório. Esse curso também mudou um pouco minha visão sobre senhas fortes: antes eu ficava incomodado em ter que criar senhas tão complexas a ponto de nem eu mesmo conseguir memorizar, mas depois de ver na prática como senhas fracas e repetidas são exploradas, entendi que essa exigência realmente é necessária, mas ainda chata e trabalhosa.</p>
 
-Este projeto permitiu colocar em prática, em um ambiente totalmente isolado e
-controlado, os principais conceitos de ataques de força bruta: identificação
-de serviços vulneráveis via nmap, criação e uso de wordlists, automação de
-tentativas de autenticação com o Medusa em três protocolos diferentes (FTP,
-SMB e HTTP), e a validação manual de cada credencial encontrada para
-confirmar que os resultados da ferramenta eram verdadeiros positivos.
+<p>&emsp;Na parte prática, as técnicas de FTP e SMB foram bem tranquilas e interessantes de implementar. Já o ataque ao DVWA apresentou um erro na primeira tentativa, porque o token de sessão (PHPSESSID) havia expirado, mas não chegou a ser um impeditivo, só exigiu mais agilidade e atenção para capturar uma sessão válida antes de rodar o ataque novamente. Um dos pontos que mais me chamou atenção foi perceber como senhas repetidas em diferentes serviços representam um risco real, pois isso abre espaço justamente para ataques como o password spraying, em que o atacante mantém a mesma senha conhecida e varia os usuários, aumentando as chances de acerto sem precisar descobrir senhas diferentes para cada conta.</p>
 
-O achado mais relevante foi o **reuso da senha `msfadmin`** em praticamente
-todos os serviços da máquina-alvo — um erro de configuração extremamente
-comum (e perigoso) em ambientes reais, já que uma única credencial
-comprometida pode abrir as portas de toda a infraestrutura. Também chamou
-atenção a ausência de qualquer mecanismo de proteção contra força bruta
-(sem bloqueio de conta, sem rate limiting, sem MFA) em todos os serviços
-testados, e a permissão de sessão SMB anônima, que por si só já expôs
-compartilhamentos e contas de usuário sem necessidade de nenhuma credencial.
+<p>&emsp;Na configuração do ambiente, tive certa dificuldade ao montar as VMs, nada impeditivo, apenas um processo mais demorado, e me enrolei um pouco na configuração da rede host-only entre Kali e Metasploitable 2. Considero isso normal e parte do processo de aprendizado prático em segurança.</p>
 
-A principal dificuldade prática foi lidar com a expiração de sessão do DVWA
-durante o ataque ao formulário web, o que exigiu capturar o cookie de sessão
-novamente e validar sua validade com `curl` antes de cada tentativa com o
-Medusa — um lembrete de que ataques a aplicações web autenticadas por sessão
-exigem atenção a esses detalhes operacionais.
-
-Por fim, reforço que todas as técnicas aqui demonstradas foram aplicadas
-**exclusivamente em máquinas virtuais próprias, isoladas em rede host-only,
-sem acesso à internet**. Usar essas mesmas técnicas contra sistemas reais
-sem autorização explícita é crime (no Brasil, tipificado pela Lei
-12.737/2012 — "Lei Carolina Dieckmann" — e pelo Marco Civil da Internet,
-além de poder se enquadrar em invasão de dispositivo informático conforme o
-Código Penal). O objetivo deste laboratório é exclusivamente educacional: 
-entender como esses ataques funcionam para saber como defender sistemas
-contra eles.
+<p>&emsp;Por fim, reforço que todas as técnicas aqui demonstradas foram aplicadas exclusivamente em máquinas virtuais próprias, isoladas em rede host-only, sem acesso à internet. Usar essas mesmas técnicas contra sistemas reais sem autorização explícita é crime (no Brasil, tipificado pela Lei 12.737/2012, a "Lei Carolina Dieckmann", e pelo Marco Civil da Internet, além de poder se enquadrar em invasão de dispositivo informático conforme o Código Penal). O objetivo deste laboratório é exclusivamente educacional: entender como esses ataques funcionam para saber como defender sistemas contra eles.</p>
 
 ## Referências
 
