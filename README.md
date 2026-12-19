@@ -370,8 +370,6 @@ Resumo das validações realizadas em cada cenário:
 
 <p>&emsp;Na configuração do ambiente, tive certa dificuldade ao montar as VMs, nada impeditivo, apenas um processo mais demorado, e me enrolei um pouco na configuração da rede host-only entre Kali e Metasploitable 2. Considero isso normal e parte do processo de aprendizado prático em segurança.</p>
 
-<p>&emsp;Por fim, reforço que todas as técnicas aqui demonstradas foram aplicadas exclusivamente em máquinas virtuais próprias, isoladas em rede host-only, sem acesso à internet. Usar essas mesmas técnicas contra sistemas reais sem autorização explícita é crime (no Brasil, tipificado pela Lei 12.737/2012, a "Lei Carolina Dieckmann", e pelo Marco Civil da Internet, além de poder se enquadrar em invasão de dispositivo informático conforme o Código Penal). O objetivo deste laboratório é exclusivamente educacional: entender como esses ataques funcionam para saber como defender sistemas contra eles.</p>
-
 ## Referências
 
 - [Kali Linux (Site Oficial)](https://www.kali.org/)
