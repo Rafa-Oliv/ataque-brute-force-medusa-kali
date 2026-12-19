@@ -70,6 +70,32 @@ Evidências:
 - `images/04-metasploitable2-ip.png` — IP da Metasploitable 2 (`ip a`).
 - `images/05-kali-ping-metasploitable2.png` — Teste de conectividade (ping) do Kali até o alvo.
 
+## 1.1 Varredura de Portas e Serviços (Nmap)
+
+Com as duas VMs na mesma rede host-only, foi feita uma varredura de portas e
+versões de serviço no alvo, para identificar os pontos de entrada disponíveis:
+
+```bash
+nmap -sV 192.168.56.101
+```
+
+Resultado (resumo das portas relevantes para este desafio):
+
+| Porta | Serviço | Versão |
+|---|---|---|
+| 21/tcp | ftp | vsftpd 2.3.4 |
+| 22/tcp | ssh | OpenSSH 4.7p1 Debian 8ubuntu1 |
+| 23/tcp | telnet | Linux telnetd |
+| 80/tcp | http | Apache httpd 2.2.8 (Ubuntu) DAV/2 |
+| 139/tcp, 445/tcp | netbios-ssn | Samba smbd 3.X - 4.X (workgroup: WORKGROUP) |
+| 3306/tcp | mysql | MySQL 5.0.51a-3ubuntu5 |
+
+A partir desse mapeamento, os alvos escolhidos para os testes de força bruta
+foram: **FTP (21)** para o ataque com Medusa, **HTTP (80)** para o formulário
+de login do DVWA, e **SMB (139/445)** para enumeração e password spraying.
+
+Evidência: `images/06-nmap-scan-alvo.png`
+
 ## 2. Criação de Wordlists
 
 Wordlists simples foram criadas para simular listas de usuários e senhas comuns,
