@@ -1,0 +1,8 @@
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Nunca versione credenciais reais, chaves ou tokens
+*.pem
+*.key
+secrets.*
