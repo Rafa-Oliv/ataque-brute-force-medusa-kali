@@ -31,23 +31,44 @@ rede real e da internet.
 
 ## 1. Configuração do Ambiente
 
-*(preencha com o que você realmente fez)*
-
-- [ ] VirtualBox instalado, com as VMs Kali Linux e Metasploitable 2.
-- [ ] Rede host-only criada e configurada em ambas as VMs.
-- [ ] Teste de conectividade entre as VMs (`ping`, `nmap`).
+- [x] VirtualBox 7.2.24 instalado, com as VMs **Kali Linux 2026.3** e **Metasploitable 2**.
+- [x] Rede host-only criada e configurada em ambas as VMs (adaptador "VirtualBox Host-Only Ethernet Adapter", rede `192.168.56.0/24`).
+- [x] Teste de conectividade entre as VMs (`ping`) — 0% de perda de pacotes.
 - [ ] DVWA configurado (na própria Metasploitable 2 ou em VM/container separado).
 
-```bash
-# Exemplo: descobrir o IP do alvo na rede host-only
-ip a
-ping -c 3 <IP_DO_ALVO>
+**IPs utilizados neste laboratório:**
 
-# Exemplo: mapear portas e serviços abertos no alvo
-nmap -sV <IP_DO_ALVO>
+| Máquina | IP |
+|---|---|
+| Kali Linux (atacante) | `192.168.56.102` |
+| Metasploitable 2 (alvo) | `192.168.56.101` |
+
+```bash
+# Descoberta do IP em cada VM
+ip a
+
+# Teste de conectividade do Kali até o alvo
+ping -c 3 192.168.56.101
 ```
 
-Evidência (rede/hosts): `images/01-ambiente-rede.png`
+Resultado do teste de conectividade:
+
+```
+PING 192.168.56.101 (192.168.56.101) 56(84) bytes of data.
+64 bytes from 192.168.56.101: icmp_seq=1 ttl=64 time=49.8 ms
+64 bytes from 192.168.56.101: icmp_seq=2 ttl=64 time=0.963 ms
+64 bytes from 192.168.56.101: icmp_seq=3 ttl=64 time=1.08 ms
+
+--- 192.168.56.101 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2040ms
+```
+
+Evidências:
+- `images/01-vm-kali-importada.png` — VM do Kali Linux importada no VirtualBox.
+- `images/02-vm-metasploitable2-criada.png` — VM da Metasploitable 2 criada, com disco `.vmdk` original anexado.
+- `images/03-config-rede-hostonly.png` — Configuração do adaptador de rede host-only.
+- `images/04-metasploitable2-ip.png` — IP da Metasploitable 2 (`ip a`).
+- `images/05-kali-ping-metasploitable2.png` — Teste de conectividade (ping) do Kali até o alvo.
 
 ## 2. Criação de Wordlists
 
